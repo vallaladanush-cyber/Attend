@@ -1,0 +1,41 @@
+{
+  "name": "attend",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "npm@10.2.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "overrides": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.0",
+    "react-native-gesture-handler": "3.3.0",
+    "react-native-reanimated": "4.7.1",
+    "react-native-worklets": "0.13.0",
+    "expo": "58.0.17",
+    "expo-font": "58.0.9",
+    "expo-constants": "58.0.13",
+    "expo-file-system": "58.0.10"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "build:shared": "turbo run build --filter=@attend/shared",
+    "build:mobile": "turbo run build --filter=mobile",
+    "build:desktop": "turbo run build --filter=admin-desktop",
+    "predev": "bash scripts/dev-preflight.sh",
+    "dev": "turbo run dev --filter=backend --filter=api-tunnel --filter=mobile --filter=admin-desktop --filter=student-web --filter=@attend/shared",
+    "student-web": "turbo run dev --filter=student-web",
+    "mobile": "bash scripts/wait-for-api-tunnel.sh && cd apps/mobile && EXPO_ROUTER_APP_ROOT=./app npx expo start --tunnel",
+    "desktop": "turbo run dev --filter=admin-desktop",
+    "backend": "cd apps/backend && uvicorn app.main:app --reload --host 0.0.0.0",
+    "check-setup": "bash scripts/check-dev-setup.sh"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "kill-port": "^1.0.1",
+    "turbo": "^2.3.0",
+    "typescript": "^5.3.0"
+  }
+}
